@@ -1,4 +1,4 @@
-# STAT 107 Half-Way Project — Analysis Files 
+# STAT 107 Final Project: Construction Spending, Jobs and U.S. Poverty 
 
 **Question:** Do infrastructure construction and the number of jobs predict poverty rates in the United States?
 
