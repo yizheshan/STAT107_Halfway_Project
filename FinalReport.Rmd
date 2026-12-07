@@ -352,6 +352,27 @@ In the future we would use state-level data to get more observations, add in mor
 =======
 # Summary of Contributions
 
+
+# Summary of Individual Contribution
+
+**Seth Castorillo M:**
+
+
+- Wrote 04_Function_Analysis.R with documented functions: describe(), simple_regression(), lm_and_print(), model_table() and cor_summary().
+- Documented our data sources.
+- Wrote the Data section text and the summary statistics code.
+- Inserted the figures into the report and wrote observations for each visualization.
+- Added the summary tables and fixed formatting and bugs in the halfway report.
+- Built and assembled FinalReport.Rmd, sourcing every function file and the processed data.
+- Created the summary statistics table and the simple linear regression of poverty on each predictor.
+- Fit the multiple linear regression (Model 1) and tested each coefficient with t-tests and the overall F-test.
+- Compared jobs only, construction only and both with model_table(), and explained why the construction slope changes sign.
+- Checked model assumptions with residual plots, a residual histogram and residuals by year.
+- Fit the year-to-year change model (Model 2) and the one-year delay model (Model 3).
+- Tested how 2020, 2023 and 2024 change the correlations with cor_summary() and refit the model without them (Model 4).
+- Trained the model on 2002-2018 and checked how well it predicts 2019-2024, with and without 2023 and 2024.
+- Wrote the Abstract, most of the Introduction, the Executive Summary, the figure write-ups, the Analysis section and the Conclusions.
+
 Tiger:
 
 Helped set up the GitHub repository and organize project files.
