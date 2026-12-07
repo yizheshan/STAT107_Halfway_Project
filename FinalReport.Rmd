@@ -271,3 +271,9 @@ mod_lag <- lm_and_print(poverty ~ jobs_prev + construction_prev, lagged,
                         "Model 3: one-year delay")
 ```
 The delayed model actually fits much better than Model 1, the R^2 rises from .23 to .52 and the F-test is significant! Last year's jobs is strongly negative and igrees that poverty follows the job market a year later,  not in the same year. Last year's construction is positive and significant at p of .019 even though the correlation with poverty is negative, we already dioscussed before that this is from overlap, not the construction raising poverty.
+
+##6. Unusual Years
+
+2020 which was Covid and 2023-2024 stood out in the figures. We will recompute the correlations without them to refit model 1.
+
+```

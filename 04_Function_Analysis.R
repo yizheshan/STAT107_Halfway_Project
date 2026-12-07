@@ -58,3 +58,13 @@ model_table <- function(models, y) {
   data.frame(model = names(models), r_squared = r2, adj_r_squared = adj_r2,
              jobs_slope, construction_slope)
 }
+
+# cor_summary
+# inputs: dat, a data frame with poverty, jobs, construction
+# outputs: named vector with n and the three correlations
+cor_summary <- function(dat) {
+  c(n                    = nrow(dat),
+    poverty_jobs         = cor(dat$poverty, dat$jobs),
+    poverty_construction = cor(dat$poverty, dat$construction),
+    jobs_construction    = cor(dat$jobs, dat$construction))
+}
