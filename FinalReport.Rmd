@@ -206,4 +206,18 @@ Jobs has a negative coefficient of (-.109) percentage points per million jobs, w
 ## Jobs alone, construction alone, and with both
 
 
+```{r, echo=FALSE}
+
+mod_jobs <- lm(poverty ~ jobs, data = model_data)
+mod_con  <- lm(poverty ~ construction, data = model_data)
+
+compare <- model_table(list("Jobs only" = mod_jobs,
+                            "Construction only" = mod_con,
+                            "Both" = mod_full),
+                       model_data$poverty)
+print(compare, digits = 3)
+```
+Jobs alone explains 19% of the variation in poverty and the adjusted R^2 is .15. While construction alone explains NONE of the variation in poverty and the adjusted R^2 is .000244 . Adding construction to jobs only raises adjust R^2 from .15 to .16. Construction's slope is negative on its own, but does turn positive when added to the model to .0372. This happens because construction and jobs are correlated at .79 once jobs is accounted for, construction has little info so its slope isn't reliable.
+
+## 3. Checking the assumptions
 
