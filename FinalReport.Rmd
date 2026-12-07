@@ -181,4 +181,5 @@ We expect jobs to stay negatively related to poverty.
 
 
 
-
+# Analysis
+We will test whether each predictor is related to poverty after accounting for the other. For each coeffecient the null hypothesis is Ho (No linear relationship). Thested with the t-test that summary() reports at the 5% level
