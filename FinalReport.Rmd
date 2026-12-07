@@ -203,7 +203,7 @@ mod_full <- lm_and_print(poverty ~ jobs + construction, model_data,
 
 Jobs has a negative coefficient of (-.109) percentage points per million jobs, with p = .039 we REJECT  the Ho for jobs. Construction is NOT significant (P.029). The model explains 23% of the variation in poverty R^2 = .23, and the overall F-test with P = .071 is not significant at the 5% level. The residuals are centered around -, but they are negative for 2002-2009 and positive for 2010-2018, so neighboring years are not independent, which weakens the independence assumption.
 
-## Jobs alone, construction alone, and with both
+## 2. Jobs alone, construction alone, and with both
 
 
 ```{r, echo=FALSE}
@@ -221,3 +221,27 @@ Jobs alone explains 19% of the variation in poverty and the adjusted R^2 is .15.
 
 ## 3. Checking the assumptions
 
+```{r model-checks, fig.height=3.5, fig.width=8}
+# actual poverty minus the model's fitted value
+res_full <- model_data$poverty - predict(mod_full)
+
+par(mfrow = c(1, 2))
+hist(res_full, col = "lightblue", main = "Model 1 residuals",
+     xlab = "Residual (percentage points)")
+plot(model_data$year, res_full, pch = 16, main = "Residuals by year",
+     xlab = "Year", ylab = "Residual (percentage points)")
+abline(h = 0, col = "red")
+par(mfrow = c(1, 1))
+```
+
+
+The residuals are the differences between actual poverty, and poverty predicted in model 1. They are centered at 0 and range from about -1.9 to 2 percentage points.
+
+2 Assumptions look reasonable. In the residuals vs fitted plot, the residuals scatter evenly aeround 0- so a straight line fits teh data. The histogram is roughly symmetric and the points in the Normal Q-Q plot stay close to the line so its roughly normal.
+
+However, the residuals by year are NOT random: they are negative from 2002 to 2009, and positive from 2010 to 2019, then negative at 2019. This means neighboring years may be related. So the years are not independent. P values from model 1 should be read with caution.
+
+## $. Year to year changes
+Jobs and construction grow overtime, which can create correlations. We will use the change fromone year to the next to remove the shared trend.
+
+```{r echo=false}
