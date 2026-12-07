@@ -100,7 +100,7 @@ We need to add histograms of each variable, box plots, and scatter plots of year
 
 **Poverty over time.** Figure 1 shows that poverty did not move in one direction. It rose, then exploded after the 2008 Recession, to a peak of 15.9& in 2011 and 2012. Then declined to 11.9% in 2020.
 
-```{r fig-poverty, out.width="65%", fig.align="center"}
+```{r, out.width="65%", fig.align="center"}
 knitr::include_graphics("figures/01_poverty_trend.png")
 ```
 
@@ -116,10 +116,10 @@ knitr::include_graphics("figures/05_jobs_trend.png")
 
 **Relationships with poverty** Figure 3 plots poverty against each predictor with a fitted regression line. Both of the lines slope down, but the points are scattered. The jobs scatterplot shows a clearer downward pattern however. The construction scatterplot, shows the two years with the highest spending, 2023 and 2024, sit far to the right of the other points and both have low poverty, so their influence on the line is large.
 
-```{r fig-construction-poverty, out.width="65%", fig.align="center"}
+```{r, out.width="65%", fig.align="center"}
 knitr::include_graphics("figures/02_construction_vs_poverty.png")
 ```
-```{r fig-jobs-poverty, out.width="65%", fig.align="center"}
+```{r , out.width="65%", fig.align="center"}
 knitr::include_graphics("figures/03_jobs_vs_poverty.png")
 ```
 
@@ -171,16 +171,6 @@ print(simple_table)
 
 
 
-# Analysis Plan 
-
-1. Create a multiple linear regression
-2. Check year to year changes
-3. Check out delayed effects
-4. See how years like 2020 change the correlation
-
-We expect jobs to stay negatively related to poverty.
-
-
 
 # Analysis
 We will test whether each predictor is related to poverty after accounting for the other. For each coefficient the null hypothesis is Ho (No linear relationship). Tested with the t-test that summary() reports at the 5% level
@@ -196,7 +186,7 @@ n <- nrow(model_data)
 
 Model 1, Poverty on Jobs and Construction
 
-```{r model1, fig.height=5, fig.width=7}
+```{r , fig.height=5, fig.width=7, echo=FALSE}
 mod_full <- lm_and_print(poverty ~ jobs + construction, model_data,
                           "Model 1: poverty ~ jobs + construction")
 ```
@@ -221,7 +211,7 @@ Jobs alone explains 19% of the variation in poverty and the adjusted R^2 is .15.
 
 ## 3. Checking the assumptions
 
-```{r model-checks, fig.height=3.5, fig.width=8}
+```{r, fig.height=3.5, fig.width=8, echo=FALSE}
 # actual poverty minus the model's fitted value
 res_full <- model_data$poverty - predict(mod_full)
 
@@ -256,11 +246,11 @@ mod_change <- lm_and_print(d_poverty ~ d_jobs + d_construction, changes,
 ```
 Neither change is significant as jobs have a p of .34 and construction a p of .21 and the R^2 is .14. A year with more job growth does not show a smaller change in poverty in the same year, so the link is not immediate
 
-##5. Delayed Effects
+## 5. Delayed Effects
 
 The figures suggest poverty does respond to the market with a delay, so we will pair each year's poverty with the previous year's jobs and construction.
 
-```{r model3-delay, fig.height=5, fig.width=7}
+```{r , fig.height=5, fig.width=7, echo=FALSE}
 lagged <- data.frame(
   year              = model_data$year[2:n],
   poverty           = model_data$poverty[2:n],
@@ -272,7 +262,7 @@ mod_lag <- lm_and_print(poverty ~ jobs_prev + construction_prev, lagged,
 ```
 The delayed model actually fits much better than Model 1, the R^2 rises from .23 to .52 and the F-test is significant! Last year's jobs is strongly negative and igrees that poverty follows the job market a year later,  not in the same year. Last year's construction is positive and significant at p of .019 even though the correlation with poverty is negative, we already dioscussed before that this is from overlap, not the construction raising poverty.
 
-##6. Unusual Years
+## 6. Unusual Years
 
 2020 which was Covid and 2023-2024 stood out in the figures. We will recompute the correlations without them to refit model 1.
 
@@ -295,12 +285,8 @@ Removing 2020 does not change much as the poverty and jobs correlation stays at 
 
 We will ask if these predictors may even predict poverty, so we will fit Model 1 on 2002-2018, then use it to predict 2019-2024
 
-## 7. Does the model predict new years?
 
-Our question asks whether the predictors *predict* poverty, so we fit Model 1
-on 2002–2018 only and use it to predict 2019–2024.
-
-```{r prediction, fig.height=3.5, fig.width=6}
+```{r, fig.height=3.5, fig.width=6, echo=FALSE}
 traindata <- model_data[model_data$year <= 2018, ]
 testdata  <- model_data[model_data$year >= 2019, ]
 
@@ -323,10 +309,6 @@ mean(test_no$poverty)       # mean actual poverty, 2019-2022
 mean(test_no$predicted)     # mean predicted poverty, 2019-2022
 mean(abs(test_no$miss))     # average miss without 2023 and 2024
 
-plot(testdata$year, testdata$poverty, pch = 16, ylim = c(11, 16),
-     main = "Actual (black) vs predicted (red), 2019-2024",
-     xlab = "Year", ylab = "Poverty rate (%)")
-points(testdata$year, testdata$predicted, pch = 17, col = "red")
 ```
 
 The model we use on 2002-2018 has a hard time predicting 2019-2024, it overshoots every year by 1.2 to 3.6 percentage points, with an average miss of 2.2 points. Which is unfortunately worse than guessing the average poverty rate. 
