@@ -317,6 +317,11 @@ The model we use on 2002-2018 has a hard time predicting 2019-2024, it overshoot
 
 However, if we remove 2023 and 2024 since they were outliers the average miss drops to 1.78 points. However it still does no better than guessing for the average. So jobs and construction are associated with poverty, but this model is not a reliable way to predict the future poverty rates.
 
+# Simulation and Bootstrap Results
+
+We ran 5,000 permutations to test the relationship between poverty and our two predictors. The correlation between jobs and poverty was -0.4336, with a p-value of 0.0408. Construction spending had a weaker correlation of -0.2137, with a p-value of 0.3383. This shows that jobs had a statistically significant negative relationship with poverty, while construction spending did not.
+
+We also used 5,000 bootstrap samples to estimate the jobs regression slope. The slope was -0.0670, with a 95% confidence interval of [-0.1178, -0.0139]. Since the interval does not include zero, the results support a negative relationship between jobs and poverty.
 
 ## Analysis Summary
 
