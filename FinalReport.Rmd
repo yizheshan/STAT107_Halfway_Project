@@ -9,7 +9,8 @@ output: pdf_document
 #Loads all the stuff
 source("00_requirements.R")
 source("02_Functions.R")
-source("03_Function_Analysis.R")
+source("03_funct_Simulation.R")
+source("04_Function_Analysis.R")
 
 data <- read.csv("data/processed/us_annual_2002_2024.csv")
 # Need to do this for my functions later
