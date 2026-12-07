@@ -317,6 +317,17 @@ The model we use on 2002-2018 has a hard time predicting 2019-2024, it overshoot
 
 However, if we remove 2023 and 2024 since they were outliers the average miss drops to 1.78 points. However it still does no better than guessing for the average. So jobs and construction are associated with poverty, but this model is not a reliable way to predict the future poverty rates.
 
+# Simulation and Bootstrap Results
+
+<<<<<<< Updated upstream
+We ran 5,000 permutations to test the relationship between poverty and our two predictors. The correlation between jobs and poverty was -0.4336, with a p-value of 0.0408. Construction spending had a weaker correlation of -0.2137, with a p-value of 0.3383. This shows that jobs had a statistically significant negative relationship with poverty, while construction spending did not.
+
+We also used 5,000 bootstrap samples to estimate the jobs regression slope. The slope was -0.0670, with a 95% confidence interval of [-0.1178, -0.0139]. Since the interval does not include zero, the results support a negative relationship between jobs and poverty.
+=======
+We ran 5,000 permutations to test the relationship between poverty and our two predictors. The correlation between jobs and poverty was -0.4336, with a p-value of 0.0408. Construction spending had a weaker correlation of -0.2137 with a p-value of 0.3383. This shows that jobs had a statistically significant negative relationship with poverty, while construction spending did not.
+
+We also used 5,000 bootstrap samples to estimate the jobs regression slope. The slope was -0.0670 with a 95% confidence interval of [-0.1178, -0.0139]. Since the interval does not include zero, the results support a negative relationship between jobs and poverty.
+>>>>>>> Stashed changes
 
 ## Analysis Summary
 
@@ -330,6 +341,7 @@ Jobs are a better predictor of U.S poverty than highway and street construction 
 
 Our dataset only contains 23 years, which limits the analysis. The observations may also be related across years, so the permutation and bootstrap results should be interpreted carefully. In addition, the number of jobs does not account for population growth, and highway construction spending does not represent all infrastructure investment. Other economic factors can also affect poverty. Therefore, our results cannot prove causation or guarantee accurate predictions.
 
+<<<<<<< Updated upstream
 In the future we would use state-level data to get more observations, add in more predictors such as average wages and unemployment, and test these predicitions with newer data.
 
 ## Summary of Individual Contributions
@@ -337,3 +349,16 @@ In the future we would use state-level data to get more observations, add in mor
 **Seth Castorillo M:** Analysis section entirely. 04_Function_Analysis.R. Most of the Abstract, Intro, Summary Statistics, Correlations and Simple Linear Regression
 
 **Yizhe Shan:** I created 03_funct_Simulation.R with the permutation and bootstrap functions and 41_Simulation.Rmd to run the analyses. I also generated the figures and results, uploaded my code to GitHub, and prepared the Introduction, Data, Simulation Results, and Limitations sections.
+=======
+# Summary of Contributions
+
+Tiger:
+
+Helped set up the GitHub repository and organize project files.
+Worked on the initial data cleaning and processing.
+Created the preliminary data visualizations and correlation analysis.
+Wrote 03_funct_Simulation.R for permutation tests and bootstrap analysis.
+Created 41_Simulation.Rmd and generated three simulation and bootstrap figures.
+Calculated permutation p-values and bootstrap confidence intervals.
+Wrote the Simulation Results and Limitations sections.
+>>>>>>> Stashed changes
