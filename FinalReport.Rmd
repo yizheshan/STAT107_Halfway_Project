@@ -182,10 +182,23 @@ We expect jobs to stay negatively related to poverty.
 
 
 # Analysis
-We will test whether each predictor is related to poverty after accounting for the other. For each coeffecient the null hypothesis is Ho (No linear relationship). Tested with the t-test that summary() reports at the 5% level
+We will test whether each predictor is related to poverty after accounting for the other. For each coefficient the null hypothesis is Ho (No linear relationship). Tested with the t-test that summary() reports at the 5% level
 
 ```{r echo=false}
-model_data <= data.frame (year =data$year, poverty, jobs, construction)
+model_data <- data.frame (year =data$year, poverty, jobs, construction)
 n <- nrow(model_data)
 ```
+
+
+
+# Multiple Linear Regression
+
+Model 1, Poverty on Jobs and Construction
+
+```{r model1, fig.height=5, fig.width=7}
+mod_full <- lm_and_print(poverty ~ jobs + construction, model_data,
+                          "Model 1: poverty ~ jobs + construction")
+```
+
+Jobs has a negative coefficient of (-.109) percentage points per million jobs, with p = .039 we REJECT  the Ho for jobs. Construction is NOT significant (P.029). The model explains 23% of the variation in poverty R^2 = .23, and the overall F-test with P = .071 is not significant at the 5% level. The residuals are centered around -, but they are negative for 2002-2009 and positive for 2010-2018, so neighboring years are not independent, which weakens the independence assumption.
 
