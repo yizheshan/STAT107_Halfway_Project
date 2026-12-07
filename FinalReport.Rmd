@@ -319,3 +319,12 @@ However, if we remove 2023 and 2024 since they were outliers the average miss dr
 ## Analysis Summary
 
 Jobs is the more reliable predictor of poverty, it is significant in the multiple regression, explains more on its own than construction, and with a one year delay is strong. It also stays signifcant without outlier years like 2020, 2023, and 2024.Construction is NOT a reliable predictor, it's slope changes once jobs is included and its negative correlation with poverty depends on 2023 and 2024, outlier years. Neither model predicts them well, and neighboring years are not independent. So these are associations rather than causes or forecasts.
+
+# Conclusions:
+
+Jobs are a better predictor of U.S poverty than highway and street construction spending. Jobs were significant in every model that used yearly levels, including models with 2020, 2023, and 2024 removed. The relationship was strongest with a one-year delay, where last year's jobs and construction help explain about half of the variation in poverty. Construction spending had no consistent relationship with poverty, and its coeffecient sign changed betweel models because it moves closely with jobs. Neiher model predicted 2019-2024 well, so we can say the relationships were associations not forecasts.
+
+# Limitations (Tiger Wrote This Section, I am commiting it since he wrote it through email.)
+
+Our dataset only contains 23 years, which limits the analysis. The observations may also be related across years, so the permutation and bootstrap results should be interpreted carefully. In addition, the number of jobs does not account for population growth, and highway construction spending does not represent all infrastructure investment. Other economic factors can also affect poverty. Therefore, our results cannot prove causation or guarantee accurate predictions.
+
