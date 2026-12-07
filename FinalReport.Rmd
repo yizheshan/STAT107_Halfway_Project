@@ -1,7 +1,7 @@
 ---
 title: "Do Construction Spending and Jobs predict U.S Poverty Rates?"
 author: "Seth Castorillo M, and Tiger"
-date: "November 6, 2026"
+date: "December 6, 2026"
 output: pdf_document
 ---
 
@@ -22,7 +22,7 @@ jobs         <- data$jobs_millions
 
 # Abstract
 This project asks whether highway and street construction spending and the number of jobs predict the poverty rate in the US. We created a dataset for 2002-2024 using public data. We gathered highway and street construction spending, total nonfarm payroll jobs, and the Census Bureau's poverty rate estimate. Poverty rose from 12.1 in 2002 to a peak of 15.9% after the 2008 recession in 2011-2012. Then fell to 11.9% in 2020.
-Years with more jobs tend to have lower poverty with a correlation of -0.45, jobs alone explain about 19% of the variation in poverty. Construction spending has a weaker correlation with -0.21. That relationship depends only on 2023 and 2024. The two predictors are highly correlated with eachother .79.
+Years with more jobs tend to have lower poverty with a correlation of -0.45, jobs alone explain about 19% of the variation in poverty. Construction spending has a weaker correlation with -0.21. That relationship depends only on 2023 and 2024. The two predictors are highly correlated with eachother .79. In a multiple linear regression, jobs were a significant predictor with a p of 0.035 and constructionw as not. Using the previouys year's values raised the explained variation from 23% to 52%. We conclude that employment is more closely related to poverty than construction spending, especially with a one-year delay.
 
 # Introduction
 
@@ -31,10 +31,12 @@ The poverty rate is one of the most widely used metrics for economic well-being.
 This analysis may benefit policymakers and the public, who want to know whether construction spending and job growth are connected to poverty. We are not proving cause and effect however. Instead, we describe how each variable overtime, measure how the predictors are related to poverty, and fit regression models to see how much variation in poverty is explained by the predictors.
 
 # Executive Summary
-**Jobs matter more than construction** Jobs Correlation -0.43, COnstruction -0.23
+**Jobs matter more than construction** Jobs Correlation -0.43, Construction -0.23
 **Poverty Follows Economy** It peaks at 15.9% in 2011-2012 after the great recession and its low in 2020 of 11.9%.
-
-**The predictors overlap.** COnstruction and Jobs are correlatied at .79
+**The predictors overlap.** Construction and Jobs are correlated at .79
+**Regression:** Jobs was significant p = 0.049 and construction was not, which was held after removing 2020 and 2023-2024
+**Delay:** last year's jobs and construction explain 52% of the variation in poverty.
+**Limits:** year to year changes showed no significant relationship, so these are associations not causes
 
 
 # Data
@@ -67,7 +69,7 @@ Our final dataset has 23 observations, and the variables:
 'year', 'construction_nominal_musd', 'construction_real_2024_musd', 'jobs_thousands', 'jobs_millions', 'cpi_index', and 'poverty_pct'. 
 Our analysis checks 'poverty_pct', 'construction_real_2024_musd', and 'jobs_millions'
 
-** Summary Statistics**
+**Summary Statistics**
 
 ```{r echo=FALSE}
 
@@ -98,7 +100,7 @@ Visualization Plans:
 We need to add histograms of each variable, box plots, and scatter plots of year to year and residual plots.
 
 
-**Poverty over time.** Figure 1 shows that poverty did not move in one direction. It rose, then exploded after the 2008 Recession, to a peak of 15.9& in 2011 and 2012. Then declined to 11.9% in 2020.
+**Poverty over time.** Figure 1 shows that poverty did not move in one direction. It rose, then exploded after the 2008 Recession, to a peak of 15.9% in 2011 and 2012. Then declined to 11.9% in 2020.
 
 ```{r, out.width="65%", fig.align="center"}
 knitr::include_graphics("figures/01_poverty_trend.png")
@@ -328,3 +330,10 @@ Jobs are a better predictor of U.S poverty than highway and street construction 
 
 Our dataset only contains 23 years, which limits the analysis. The observations may also be related across years, so the permutation and bootstrap results should be interpreted carefully. In addition, the number of jobs does not account for population growth, and highway construction spending does not represent all infrastructure investment. Other economic factors can also affect poverty. Therefore, our results cannot prove causation or guarantee accurate predictions.
 
+In the future we would use state-level data to get more observations, add in more predictors such as average wages and unemployment, and test these predicitions with newer data.
+
+## Summary of Individual Contributions
+
+**Seth Castorillo M:** Analysis section entirely. 04_Function_Analysis.R. Most of the Abstract, Intro, Summary Statistics, Correlations and Simple Linear Regression
+
+**Yizhe Shan:** I created 03_funct_Simulation.R with the permutation and bootstrap functions and 41_Simulation.Rmd to run the analyses. I also generated the figures and results, uploaded my code to GitHub, and prepared the Introduction, Data, Simulation Results, and Limitations sections.
