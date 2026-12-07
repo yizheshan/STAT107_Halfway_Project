@@ -40,7 +40,7 @@ lm_and_print <- function(formula, dat, title, show_plots = TRUE) {
   return(mod)
 }
 
-# model_table: 
+# model_table
 # inputs: models, a named list of lm objects. y, the response vector
 # output: dataframe with R^2, adjusted  R^2 and slopes
 model_table <- function(models, y) {
