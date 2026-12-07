@@ -241,7 +241,17 @@ The residuals are the differences between actual poverty, and poverty predicted 
 
 However, the residuals by year are NOT random: they are negative from 2002 to 2009, and positive from 2010 to 2019, then negative at 2019. This means neighboring years may be related. So the years are not independent. P values from model 1 should be read with caution.
 
-## $. Year to year changes
+## 4. Year to year changes
 Jobs and construction grow overtime, which can create correlations. We will use the change fromone year to the next to remove the shared trend.
 
 ```{r echo=false}
+changes <- data.frame(
+  year           = model_data$year[2:n],
+  d_poverty      = model_data$poverty[2:n] - model_data$poverty[1:(n - 1)],
+  d_jobs         = model_data$jobs[2:n] - model_data$jobs[1:(n - 1)],
+  d_construction = model_data$construction[2:n] - model_data$construction[1:(n - 1)]
+)
+mod_change <- lm_and_print(d_poverty ~ d_jobs + d_construction, changes,
+                           "Model 2: changes", show_plots = FALSE)
+```
+Neither change is significant as jobs have a p of .34 and construction a p of .21 and the R^2 is .14. A year with more job growth does not show a smaller change in poverty in the same year, so the link is not immediate
