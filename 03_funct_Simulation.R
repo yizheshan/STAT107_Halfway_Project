@@ -61,3 +61,5 @@ boot_slope <- function(df, n_boot) {
        ci_lower = unname(ci_95[1]), ci_upper = unname(ci_95[2]),
        n_observations = n, n_boot = n_boot, n_valid = length(valid))
 }
+
+

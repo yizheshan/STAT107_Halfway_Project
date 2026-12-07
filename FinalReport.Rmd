@@ -192,7 +192,7 @@ n <- nrow(model_data)
 
 
 
-# Multiple Linear Regression
+## 1. Multiple Linear Regression
 
 Model 1, Poverty on Jobs and Construction
 
@@ -202,4 +202,8 @@ mod_full <- lm_and_print(poverty ~ jobs + construction, model_data,
 ```
 
 Jobs has a negative coefficient of (-.109) percentage points per million jobs, with p = .039 we REJECT  the Ho for jobs. Construction is NOT significant (P.029). The model explains 23% of the variation in poverty R^2 = .23, and the overall F-test with P = .071 is not significant at the 5% level. The residuals are centered around -, but they are negative for 2002-2009 and positive for 2010-2018, so neighboring years are not independent, which weakens the independence assumption.
+
+## Jobs alone, construction alone, and with both
+
+
 

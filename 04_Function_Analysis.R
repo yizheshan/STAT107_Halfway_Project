@@ -39,3 +39,22 @@ lm_and_print <- function(formula, dat, title, show_plots = TRUE) {
   }
   return(mod)
 }
+
+# model_table: 
+# inputs: models, a named list of lm objects. y, the response vector
+# output: dataframe with R^2, adjusted  R^2 and slopes
+model_table <- function(models, y) {
+  n  <- length(y)
+  r2 <- adj_r2 <- jobs_slope <- construction_slope <- rep(NA, length(models))
+  for (i in 1:length(models)) {
+    mod   <- models[[i]]
+    coefs <- mod$coefficients
+    p     <- length(coefs) - 1
+    r2[i]     <- cor(predict(mod), y)^2
+    adj_r2[i] <- 1 - (1 - r2[i]) * (n - 1) / (n - p - 1)
+    if ("jobs" %in% names(coefs)) jobs_slope[i] <- coefs["jobs"]
+    if ("construction" %in% names(coefs)) construction_slope[i] <- coefs["construction"]
+  }
+  data.frame(model = names(models), r_squared = r2, adj_r_squared = adj_r2,
+             jobs_slope, construction_slope)
+}
