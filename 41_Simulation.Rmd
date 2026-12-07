@@ -1,0 +1,134 @@
+---
+title: "STAT 107: Simulation and Bootstrap"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+source("00_requirements.R")
+source("03_funct_Simulation.R")
+
+file <- "data/processed/us_annual_2002_2024.csv"
+if (!file.exists(file)) stop("Run 11_DataCleaning_Processing.Rmd first.")
+
+d <- read.csv(file)
+cols <- c("year", "poverty_pct", "jobs_millions",
+          "construction_real_2024_musd")
+if (!all(cols %in% names(d))) stop("Required columns are missing.")
+if (!all(vapply(d[cols], is.numeric, logical(1)))) {
+  stop("The required columns must be numeric.")
+}
+
+valid <- complete.cases(d[cols]) &
+  Reduce(`&`, lapply(d[cols], is.finite))
+d <- d[valid & d$year >= 2002 & d$year <= 2024, cols]
+d <- d[order(d$year), ]
+if (!identical(as.integer(d$year), 2002:2024)) {
+  stop("Expected complete annual data for 2002–2024.")
+}
+
+dir.create("figures", showWarnings = FALSE)
+dir.create("results", showWarnings = FALSE)
+```
+
+## Permutation tests
+
+```{r permutation, include=FALSE}
+set.seed(107)
+jobs_test <- sim_cor_test(d$jobs_millions, d$poverty_pct, 5000)
+
+set.seed(108)
+construction_test <- sim_cor_test(
+  d$construction_real_2024_musd, d$poverty_pct, 5000
+)
+
+png("figures/06_jobs_permutation.png", width = 1200, height = 800, res = 150)
+hist(jobs_test$simulated_correlations, breaks = 30,
+     main = "Jobs and Poverty: Permutation Test",
+     xlab = "Correlation", col = "gray85", border = "white")
+abline(v = jobs_test$observed_cor, col = "red", lwd = 2)
+invisible(dev.off())
+
+png("figures/07_construction_permutation.png", width = 1200, height = 800, res = 150)
+hist(construction_test$simulated_correlations, breaks = 30,
+     main = "Construction and Poverty: Permutation Test",
+     xlab = "Correlation", col = "gray85", border = "white")
+abline(v = construction_test$observed_cor, col = "red", lwd = 2)
+invisible(dev.off())
+```
+
+```{r permutation-table, echo=FALSE}
+knitr::kable(
+  data.frame(
+    Variable = c("Jobs", "Construction"),
+    Correlation = c(jobs_test$observed_cor, construction_test$observed_cor),
+    `p-value` = c(jobs_test$p_value, construction_test$p_value),
+    check.names = FALSE
+  ),
+  digits = 4
+)
+```
+
+```{r jobs-plot, echo=FALSE, out.width='75%', fig.align='center'}
+knitr::include_graphics("figures/06_jobs_permutation.png")
+```
+
+```{r construction-plot, echo=FALSE, out.width='75%', fig.align='center'}
+knitr::include_graphics("figures/07_construction_permutation.png")
+```
+
+## Bootstrap: jobs slope
+
+```{r bootstrap, include=FALSE}
+set.seed(109)
+boot_result <- boot_slope(d, 5000)
+
+png("figures/08_jobs_bootstrap.png", width = 1200, height = 800, res = 150)
+hist(boot_result$bootstrap_slopes[is.finite(boot_result$bootstrap_slopes)],
+     breaks = 30, main = "Bootstrap: Jobs Regression Slope",
+     xlab = "Slope", col = "gray85", border = "white")
+abline(v = boot_result$observed_slope, col = "red", lwd = 2)
+abline(v = 0, col = "black", lwd = 2)
+abline(v = c(boot_result$ci_lower, boot_result$ci_upper),
+       col = "blue", lwd = 2, lty = 2)
+invisible(dev.off())
+```
+
+```{r bootstrap-table, echo=FALSE}
+knitr::kable(
+  data.frame(
+    Slope = boot_result$observed_slope,
+    CI_lower = boot_result$ci_lower,
+    CI_upper = boot_result$ci_upper,
+    Includes_zero = boot_result$ci_lower <= 0 & boot_result$ci_upper >= 0
+  ),
+  digits = 4
+)
+```
+
+```{r bootstrap-plot, echo=FALSE, out.width='75%', fig.align='center'}
+knitr::include_graphics("figures/08_jobs_bootstrap.png")
+```
+
+```{r save-results, include=FALSE}
+summary_results <- data.frame(
+  test = c("Jobs permutation", "Construction permutation", "Jobs bootstrap"),
+  estimate = c(jobs_test$observed_cor, construction_test$observed_cor,
+               boot_result$observed_slope),
+  p_value = c(jobs_test$p_value, construction_test$p_value, NA_real_),
+  ci_lower = c(NA_real_, NA_real_, boot_result$ci_lower),
+  ci_upper = c(NA_real_, NA_real_, boot_result$ci_upper),
+  observations = nrow(d),
+  iterations = 5000
+)
+write.csv(summary_results, "results/simulation_results.csv", row.names = FALSE)
+
+draws <- data.frame(
+  iteration = 1:5000,
+  jobs_correlation = jobs_test$simulated_correlations,
+  construction_correlation = construction_test$simulated_correlations,
+  jobs_slope = boot_result$bootstrap_slopes
+)
+write.csv(draws, "results/simulation_draws.csv", row.names = FALSE)
+```
+
+*Note: Results are exploratory because annual observations may be dependent.*

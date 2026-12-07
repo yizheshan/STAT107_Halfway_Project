@@ -1,0 +1,4 @@
+"test","estimate","p_value","ci_lower","ci_upper","observations","iterations"
+"Jobs permutation",-0.43363825093183,0.0407918416316737,NA,NA,23,5000
+"Construction permutation",-0.213745768783108,0.338332333533293,NA,NA,23,5000
+"Jobs bootstrap",-0.0670127951824959,NA,-0.117757178038191,-0.0138710799749525,23,5000
