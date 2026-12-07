@@ -276,4 +276,18 @@ The delayed model actually fits much better than Model 1, the R^2 rises from .23
 
 2020 which was Covid and 2023-2024 stood out in the figures. We will recompute the correlations without them to refit model 1.
 
+``` {r echo=false}
+no_2020    <- model_data[model_data$year != 2020, ]
+no_unusual <- model_data[!(model_data$year %in% c(2020, 2023, 2024)), ]
+
+cor_compare <- rbind(cor_summary(model_data),
+                     cor_summary(no_2020),
+                     cor_summary(no_unusual))
+rownames(cor_compare) <- c("All years", "Without 2020", "Without 2020, 2023, 2024")
+round(cor_compare, 3)
+
+mod_unusual <- lm_and_print(poverty ~ jobs + construction, no_unusual,
+                            "Model 4", show_plots = FALSE)
 ```
+Removing 2020 does not change much as the poverty and jobs correlation stays at -.44 the poverty and jobs correlation does move from -.21 to -.19. However removing 2023 and 2024 too FLIPS the poverty cand construction correlation to 0.13 so the negative link between those two must come from those years. The poverty jobs correlation weakens to -.31 still negative however, and the refit model jobs is still significant at p = 0.23. While the construction is above just barely above the 5% cutoff p = 0.054
+
