@@ -5,7 +5,7 @@ date: "November 6, 2026"
 output: pdf_document
 ---
 
-``` {r, include=FALSE}
+``` {r, include=FALSE, echo=FALSE}
 #Loads all the stuff
 source("00_requirements.R")
 source("02_Functions.R")
@@ -104,7 +104,7 @@ knitr::include_graphics("figures/01_poverty_trend.png")
 
 **Construction spending and jobs overtime.** Figure 2 shows that both predictors grew in different patterns. Jobs fell in the 2008 Recession, and again in 2020 during Covid-19, recovering after each drop. Real construction spending rose until the 2008 Recession, dipped in the 2010s, and then jumped sharply in 2023 and 2024. Comparing figure 1 and figure 2 shows two useful patterns. Poverty kept rising until 2011, even though jobs bottomed out at 2010, which suggests poverty responds to the job market but with a 1-2 year delay. Poverty reached its lowest value in 2020, the same year jobs dropped. Which suggest outside factors affect poverty, which we assume is Covid-19
 
-```{r fig-construction-trend, out.width="65%", fig.align="center"}
+```{r fig-construction-trend, out.width="65%", fig.align="center" }
 knitr::include_graphics("figures/04_construction_trend.png")
 ```
 ```{r fig-jobs-trend, out.width="65%", fig.align="center"}
