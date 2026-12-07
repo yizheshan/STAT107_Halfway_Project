@@ -185,7 +185,7 @@ We expect jobs to stay negatively related to poverty.
 # Analysis
 We will test whether each predictor is related to poverty after accounting for the other. For each coefficient the null hypothesis is Ho (No linear relationship). Tested with the t-test that summary() reports at the 5% level
 
-```{r echo=false}
+```{r echo=FALSE}
 model_data <- data.frame (year =data$year, poverty, jobs, construction)
 n <- nrow(model_data)
 ```
