@@ -18,6 +18,8 @@
 | `results/` | Summary statistics, correlations and regression output |
 | `31_DataVisualization.pdf` | PDF with charts and statistical analysis |
 | `11_DataCleaning_Processing.html` | HTML with data cleaning and processing results |
+| `FinalReport.Rmd` | Half-way report (abstract, introduction, data, visualizations, analysis plan) |
+| `FinalReport.pdf` | Knitted PDF of the report |
 ## Download raw CSV files manually (one time)
 
 Click each link, save the CSV with the **exact filename** shown, and place it in `data/raw/`. Do not edit the original files. If a browser shows the CSV instead of downloading it, use Save As.
