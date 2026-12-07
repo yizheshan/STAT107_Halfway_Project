@@ -255,3 +255,18 @@ mod_change <- lm_and_print(d_poverty ~ d_jobs + d_construction, changes,
                            "Model 2: changes", show_plots = FALSE)
 ```
 Neither change is significant as jobs have a p of .34 and construction a p of .21 and the R^2 is .14. A year with more job growth does not show a smaller change in poverty in the same year, so the link is not immediate
+
+##5. Delayed Effects
+
+The figures suggest poverty does respond to the market with a delay, so we will pair each year's poverty with the previous year's jobs and construction.
+
+```{r model3-delay, fig.height=5, fig.width=7}
+lagged <- data.frame(
+  year              = model_data$year[2:n],
+  poverty           = model_data$poverty[2:n],
+  jobs_prev         = model_data$jobs[1:(n - 1)],
+  construction_prev = model_data$construction[1:(n - 1)]
+)
+mod_lag <- lm_and_print(poverty ~ jobs_prev + construction_prev, lagged,
+                        "Model 3: one-year delay")
+```
